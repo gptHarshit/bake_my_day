@@ -848,6 +848,10 @@ a {
 }
 
 .pair > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
   text-align: center;
 }
 
@@ -988,6 +992,12 @@ a {
     display: none;
   }
 
+  /* dayein taraf halka fade — ishara ki aage aur links hain */
+  .nav__scroller {
+    -webkit-mask: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+    mask: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+  }
+
   .drip {
     height: 48px;
     -webkit-mask-size: 315px 48px;
@@ -1016,14 +1026,71 @@ a {
     font-size: 1.5rem;
   }
 
+  /* Phone par naam upar, uske neeche dono price apne label ke saath.
+     Isse "Premix cup cake" jaise naam tin line me nahi tootte. */
   .packs__row {
-    grid-template-columns: minmax(0, 1fr) 5.2rem 5.2rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.45rem 0.6rem;
+    padding: 0.55rem 0.7rem 0.6rem;
+  }
+
+  .packs__row--head {
+    display: none;
+  }
+
+  .packs__name {
+    grid-column: 1 / -1;
+  }
+
+  .packs__row > span + span {
+    display: flex;
+    align-items: center;
     gap: 0.4rem;
-    padding-inline: 0.6rem;
+    text-align: left;
+  }
+
+  /* cell ke andar chhupe hue label ab dikhne lagte hain */
+  .packs__row .sr-only {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    font-size: 0.78rem;
+    font-weight: 700;
+    opacity: 0.85;
+  }
+
+  /* bada gol sticker apni line par akela ajeeb lagta hai — chhoti pill bana do */
+  .layer__title {
+    gap: 0.6rem 0.9rem;
+  }
+
+  .sticker {
+    width: auto;
+    height: auto;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    rotate: -3deg;
+    box-shadow: 0 4px 0 var(--ink-deep), 0 8px 10px rgb(24 12 6 / 0.3);
+  }
+
+  .layer--dark .sticker {
+    box-shadow: 0 4px 0 var(--caramel-deep), 0 8px 10px rgb(0 0 0 / 0.4);
+  }
+
+  /* Phone par har row ek jaisi dikhe: naam upar, prices neeche.
+     Pehle kuch naam lambe hone par prices wrap ho kar bikhar jate the. */
+  .cakelist li,
+  .bigrows li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
   }
 
   .cakelist li {
-    padding-inline: 0.75rem;
+    padding: 0.7rem 0.85rem 0.8rem;
   }
 
   .cakelist__name,
@@ -1031,12 +1098,42 @@ a {
     font-size: 1.125rem;
   }
 
+  .bigrows h3 {
+    font-size: 1.5rem;
+  }
+
+  /* label aur price ek hi line me — list chhoti aur scan karne me aasan */
   .pair {
-    gap: 0.9rem;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.5rem;
+  }
+
+  .cakelist .pair > div,
+  .bigrows .pair > div {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.4rem;
+    min-width: 8rem;
+    text-align: left;
+  }
+
+  .cakelist .pair dt,
+  .bigrows .pair dt {
+    margin-bottom: 0;
   }
 
   .cakelist .is-special dt {
-    max-width: 7.5rem;
+    max-width: 8.5rem;
+    white-space: normal;
+  }
+
+  /* nav ka chhota cake content par na chadhe */
+  .nav__roller {
+    width: 22px;
+    height: 22px;
+    bottom: -11px;
   }
 
   .chip {
