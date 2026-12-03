@@ -1,11 +1,4 @@
-import {
-  dryCakes,
-  regularCakes,
-  redVelvet,
-  indianCakes,
-  desserts,
-  rupee,
-} from "../data/menu";
+import { cupcakes, tacos, treats, cakes, indianCakes, dryCakes, rupee } from "../data/menu";
 
 function Drip({ from }) {
   return <div className="drip" style={{ "--from": `var(--${from})` }} aria-hidden="true" />;
@@ -23,12 +16,12 @@ function Head({ id, title, sticker, children }) {
           </span>
         )}
       </div>
-      <p className="layer__lede">{children}</p>
+      {children && <p className="layer__lede">{children}</p>}
     </header>
   );
 }
 
-// kind "premix" / "scratch" ho to price ek rangeen chip me aata hai.
+// kind "light" / "dark" ho to price ek rangeen chip me aata hai.
 function Price({ value, kind }) {
   if (value === null || value === undefined) {
     return (
@@ -42,108 +35,127 @@ function Price({ value, kind }) {
   return <span className="price">{rupee(value)}</span>;
 }
 
-function Pair({ premix, scratch }) {
+// Do label + do price — cake rows, tacos aur cup cakes teeno me yahi shakal hai.
+function PricePair({ items }) {
   return (
     <dl className="pair">
-      <div>
-        <dt>Premix</dt>
-        <dd>
-          <Price value={premix} kind="premix" />
-        </dd>
-      </div>
-      <div>
-        <dt>Scratch</dt>
-        <dd>
-          <Price value={scratch} kind="scratch" />
-        </dd>
-      </div>
+      {items.map((item) => (
+        <div key={item.label}>
+          <dt>{item.label}</dt>
+          <dd>
+            <Price value={item.value} kind={item.kind} />
+          </dd>
+        </div>
+      ))}
     </dl>
+  );
+}
+
+function CakeRow({ cake }) {
+  // Red Velvet jaise cake ke apne options hote hain, baaki sab premix + scratch
+  const items = cake.options
+    ? cake.options.map((option, i) => ({
+        label: option.label,
+        value: option.price,
+        kind: i === 0 ? "light" : "dark",
+      }))
+    : [
+        { label: "Premix", value: cake.premix, kind: "light" },
+        { label: "Scratch", value: cake.scratch, kind: "dark" },
+      ];
+
+  return (
+    <li data-reveal-item className={cake.options ? "is-special" : undefined}>
+      <div className="cakelist__name">
+        {cake.name}
+        {cake.note && <small>{cake.note}</small>}
+      </div>
+      <PricePair items={items} />
+    </li>
   );
 }
 
 export default function Menu() {
   return (
     <>
-      {/* 1. Dry cakes */}
-      <section className="layer layer--cream layer--first" aria-labelledby="dry-cakes">
+      {/* 1. Special elements — copy page 1 */}
+      <section className="layer layer--cream layer--first" aria-labelledby="special">
         <div className="wrap">
-          <Head id="dry-cakes" title="Dry cakes" sticker="½ kg">
-            Plain, no-cream cakes. The kind that sits next to a cup of chai.
+          <Head id="special" title="Special elements">
+            Cup cakes, chocolate tacos and little bento cakes.
           </Head>
-          <ul className="pricelist" data-reveal>
-            {dryCakes.map((cake) => (
-              <li key={cake.name} data-reveal-item className={cake.price === null ? "is-off" : undefined}>
-                <span className="pricelist__name">{cake.name}</span>
-                <span className="pricelist__dots" aria-hidden="true" />
-                {cake.price === null ? (
-                  <span className="pricelist__off">Not available</span>
-                ) : (
-                  <Price value={cake.price} />
-                )}
-              </li>
+
+          <div className="specials" data-reveal>
+            <article className="spec spec--wide" data-reveal-item>
+              <div className="spec__head">
+                <h3>Cup cakes</h3>
+                <p>{cupcakes.note}</p>
+              </div>
+              <div className="packs">
+                <div className="packs__row packs__row--head" aria-hidden="true">
+                  <span />
+                  <span>Pack of 4</span>
+                  <span>Pack of 6</span>
+                </div>
+                {cupcakes.rows.map((row) => (
+                  <div className="packs__row" key={row.name}>
+                    <span className="packs__name">{row.name}</span>
+                    <span>
+                      <span className="sr-only">Pack of 4 </span>
+                      <Price value={row.pack4} kind="light" />
+                    </span>
+                    <span>
+                      <span className="sr-only">Pack of 6 </span>
+                      <Price value={row.pack6} kind="dark" />
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </article>
+
+            {tacos.map((taco) => (
+              <article className="spec" key={taco.name} data-reveal-item>
+                <div className="spec__head">
+                  <h3>{taco.name}</h3>
+                </div>
+                <PricePair
+                  items={[
+                    { label: "Small", value: taco.small, kind: "light" },
+                    { label: "Large", value: taco.large, kind: "dark" },
+                  ]}
+                />
+              </article>
+            ))}
+
+            {treats.map((item) => (
+              <article className="spec" key={item.name} data-reveal-item>
+                <div className="spec__head">
+                  <h3>{item.name}</h3>
+                </div>
+                <PricePair items={[{ label: item.note, value: item.price, kind: "dark" }]} />
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Cakes — copy page 2, 3 aur 4 ka upar ka hissa */}
+      <section className="layer layer--white" aria-labelledby="cakes">
+        <Drip from="cream" />
+        <div className="wrap">
+          <Head id="cakes" title="Cakes" sticker="½ kg">
+            Cream cakes, made two ways. Premix based uses a ready cake mix. Scratch
+            based means we make the batter from scratch.
+          </Head>
+          <ul className="cakelist" data-reveal>
+            {cakes.map((cake) => (
+              <CakeRow cake={cake} key={cake.name} />
             ))}
           </ul>
         </div>
       </section>
 
-      {/* 2. Regular cakes */}
-      <section className="layer layer--white" aria-labelledby="regular-cakes">
-        <Drip from="cream" />
-        <div className="wrap">
-          <Head id="regular-cakes" title="Regular cakes" sticker="½ kg">
-            Cream cakes, made two ways. Premix based uses a ready cake mix. Scratch
-            based means we make the batter from scratch.
-          </Head>
-
-          <div className="regular">
-            <table className="ptable" data-reveal>
-              <thead>
-                <tr>
-                  <th scope="col">Cake</th>
-                  <th scope="col">Premix</th>
-                  <th scope="col">Scratch</th>
-                </tr>
-              </thead>
-              <tbody>
-                {regularCakes.map((cake) => (
-                  <tr key={cake.name} data-reveal-item>
-                    <th scope="row">
-                      {cake.name}
-                      {cake.note && <small>{cake.note}</small>}
-                    </th>
-                    <td>
-                      <Price value={cake.premix} kind="premix" />
-                    </td>
-                    <td>
-                      <Price value={cake.scratch} kind="scratch" />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-
-            <aside className="velvet" data-tilt aria-labelledby="red-velvet">
-              <p className="velvet__tag">Special option</p>
-              <div className="velvet__head">
-                <h3 id="red-velvet">{redVelvet.name}</h3>
-                <span className="sticker sticker--light">
-                  <span className="sr-only">Prices are for </span>½ kg
-                </span>
-              </div>
-              <ul>
-                {redVelvet.options.map((option) => (
-                  <li key={option.label}>
-                    <span>{option.label}</span>
-                    <Price value={option.price} />
-                  </li>
-                ))}
-              </ul>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Indian sweet flavour cakes */}
+      {/* 3. Indian sweet flavour cakes — copy page 4 ka neeche ka hissa */}
       <section className="layer layer--milk" aria-labelledby="indian-sweets">
         <Drip from="white" />
         <div className="wrap">
@@ -154,37 +166,39 @@ export default function Menu() {
             {indianCakes.map((cake) => (
               <li key={cake.name} data-reveal-item>
                 <h3>{cake.name}</h3>
-                <Pair premix={cake.premix} scratch={cake.scratch} />
+                <PricePair
+                  items={[
+                    { label: "Premix", value: cake.premix, kind: "light" },
+                    { label: "Scratch", value: cake.scratch, kind: "dark" },
+                  ]}
+                />
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* 4. Special elements & desserts */}
-      <section className="layer layer--dark" aria-labelledby="desserts">
+      {/* 4. Dry cakes — copy page 5 */}
+      <section className="layer layer--dark" aria-labelledby="dry-cakes">
         <Drip from="milk" />
         <div className="wrap">
-          <Head id="desserts" title="Special elements & desserts">
-            Chocolate tacos, tiramisu and little bento cakes.
+          <Head id="dry-cakes" title="Dry cakes" sticker="½ kg">
+            Plain, no-cream cakes. The kind that sits next to a cup of chai.
           </Head>
-          <ul className="treats" data-reveal>
-            {desserts.map((item) => (
-              <li key={item.name} data-reveal-item>
-                <div>
-                  <h3>{item.name}</h3>
-                  {item.note && <p>{item.note}</p>}
-                </div>
-                <dl className="pair">
-                  {item.prices.map((p) => (
-                    <div key={p.label || "price"}>
-                      {p.label && <dt>{p.label}</dt>}
-                      <dd>
-                        <Price value={p.price} />
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
+          <ul className="pricelist" data-reveal>
+            {dryCakes.map((cake) => (
+              <li
+                key={cake.name}
+                data-reveal-item
+                className={cake.price === null ? "is-off" : undefined}
+              >
+                <span className="pricelist__name">{cake.name}</span>
+                <span className="pricelist__dots" aria-hidden="true" />
+                {cake.price === null ? (
+                  <span className="pricelist__off">Not available</span>
+                ) : (
+                  <Price value={cake.price} />
+                )}
               </li>
             ))}
           </ul>

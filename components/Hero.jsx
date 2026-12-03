@@ -13,7 +13,7 @@ export default function Hero() {
         {site.byline && <p className="hero__by hero__fade">{site.byline}</p>}
         <p className="hero__tagline hero__fade">{site.tagline}</p>
         <div className="hero__actions hero__fade">
-          <a className="btn" href="#dry-cakes">
+          <a className="btn" href="#special">
             See the menu
           </a>
           {telHref && (

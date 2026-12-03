@@ -2,10 +2,10 @@ import { site, telHref, phoneShort } from "../data/site";
 import { MiniBun } from "./Sunny";
 
 const links = [
-  { href: "#dry-cakes", label: "Dry cakes" },
-  { href: "#regular-cakes", label: "Regular cakes" },
+  { href: "#special", label: "Special elements" },
+  { href: "#cakes", label: "Cakes" },
   { href: "#indian-sweets", label: "Indian sweets" },
-  { href: "#desserts", label: "Tacos & desserts" },
+  { href: "#dry-cakes", label: "Dry cakes" },
 ];
 
 export default function Nav() {

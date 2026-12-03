@@ -24,6 +24,7 @@ Ya bina GitHub ke, isi folder se: `npx vercel`
 | Kaam | File |
 | --- | --- |
 | Cake ke naam / prices | `data/menu.js` |
+| Menu ke 4 sections | `components/Menu.jsx` |
 | Phone number, WhatsApp, Instagram, address | `data/site.js` |
 | Rang, fonts, spacing | `app/globals.css` (upar `:root` me) |
 | Opening animation (Bake / My / Day) | `components/Intro.jsx` |
@@ -37,6 +38,18 @@ Phone number `data/site.js` ke `phone` field me hai — header button, hero butt
 aur PDF, chaaro jagah wahi se aata hai. Download PDF ka button sirf footer me hai.
 
 Dhyan rahe: `data/menu.js` me price badalne se PDF apne aap nahi badalta. PDF alag file hai, use naye wale se replace karna hoga.
+
+## Menu ke sections
+
+Copy ke hisaab se 4 sections hain, isi order me:
+
+1. **Special elements** — cup cakes (premix/scratch × pack of 4/6), dark & white chocolate taco, bento cake, tiramisu
+2. **Cakes (½ kg)** — saare cream cakes ek hi listing me, Red Velvet bhi usi list ke andar
+3. **Indian sweet flavour cakes (½ kg)** — gulab jamun, rasmalai, motichoor rabdi
+4. **Dry cakes (½ kg)** — bina cream wale cakes
+
+Sab kuch `data/menu.js` se aata hai. Red Velvet jaise cake ke apne labels ho to
+`options: [{ label, price }]` likho, warna `premix` aur `scratch`.
 
 ## Opening animation
 
