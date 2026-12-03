@@ -22,10 +22,15 @@ export const tacos = [
   { name: "White chocolate taco", small: 130, large: 180 },
 ];
 
-export const treats = [
-  { name: "Bento cake", note: "Starting price", price: 250 },
-  { name: "Tiramisu", note: "In bento", price: 350 },
-];
+export const tiramisu = { name: "Tiramisu", note: "In bento", price: 350 };
+
+// Bento cake Cakes section ke sabse upar highlight hota hai (sabse sasta cake)
+export const bento = {
+  name: "Bento cake",
+  from: 250,
+  eyebrow: "Lowest price cake",
+  line: "Small, fully decorated, and the easiest way to taste before you order a big one.",
+};
 
 /* ---------------- 2. Cakes, ½ kg (copy page 2, 3 aur 4 ka upar ka hissa) --------
    Normal cake: premix + scratch.

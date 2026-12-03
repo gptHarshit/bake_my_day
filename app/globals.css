@@ -603,8 +603,7 @@ a {
 /* ---------- 1. Special elements ---------- */
 .specials {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .spec {
@@ -621,7 +620,6 @@ a {
 }
 
 .spec--wide {
-  grid-column: 1 / -1;
   flex-direction: column;
   align-items: stretch;
 }
@@ -670,6 +668,114 @@ a {
 .packs__name {
   font-family: var(--display);
   font-size: 1.15rem;
+}
+
+/* ---------- Bento cloud — cakes section ke sabse upar ----------
+   Shape do layer se banti hai: neeche ink wali outline, uske upar cream.
+   Dono par ek hi mask lagta hai jo upar-neeche gol puffs kaat deta hai. */
+.cloud {
+  --puff: 64px;
+  --puff-h: 26px;
+  --puff-r: 32px;
+  --cloud-mask: radial-gradient(
+        circle at calc(var(--puff) / 2) var(--puff-h),
+        #000 calc(var(--puff-r) - 0.5px),
+        transparent var(--puff-r)
+      )
+      top left / var(--puff) var(--puff-h) repeat-x,
+    radial-gradient(
+        circle at calc(var(--puff) / 2) 0,
+        #000 calc(var(--puff-r) - 0.5px),
+        transparent var(--puff-r)
+      )
+      bottom left / var(--puff) var(--puff-h) repeat-x,
+    linear-gradient(#000, #000) left var(--puff-h) / 100% calc(100% - var(--puff-h) * 2) no-repeat;
+
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2.5rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  padding: clamp(2.6rem, 5vw, 3.4rem) clamp(2rem, 4vw, 3.25rem);
+}
+
+/* andar ka cream mask se kata hua, outline drop-shadow se banti hai
+   taaki dono layer hamesha theek align rahein */
+.cloud__shape {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  filter: drop-shadow(2.5px 0 0 var(--ink)) drop-shadow(-2.5px 0 0 var(--ink))
+    drop-shadow(0 2.5px 0 var(--ink)) drop-shadow(0 -2.5px 0 var(--ink))
+    drop-shadow(0 11px 0 var(--cream-deep)) drop-shadow(0 22px 22px rgb(24 12 6 / 0.2));
+}
+
+.cloud__shape > span {
+  position: absolute;
+  inset: 0;
+  border-radius: 35px;
+  background: linear-gradient(180deg, var(--cream), #f2e5cd);
+  -webkit-mask: var(--cloud-mask);
+  mask: var(--cloud-mask);
+}
+
+.cloud > * {
+  position: relative;
+  z-index: 1;
+}
+
+.cloud > .cloud__shape {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.cloud__eyebrow {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--caramel-deep);
+}
+
+.cloud h3 {
+  margin-top: 0.2rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.cloud__line {
+  max-width: 32rem;
+  margin-top: 0.6rem;
+  font-size: 1rem;
+}
+
+.cloud__price {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 7.4rem;
+  height: 7.4rem;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #6b4228, var(--choco) 55%, #26140b);
+  color: var(--cream);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1;
+  rotate: -8deg;
+  box-shadow: 0 6px 0 var(--ink-deep), 0 12px 16px rgb(24 12 6 / 0.3);
+}
+
+.cloud__price small {
+  font-family: var(--body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  opacity: 0.85;
 }
 
 /* ---------- 2. Cakes: ek hi listing ---------- */
@@ -894,8 +1000,20 @@ a {
     columns: 1;
   }
 
-  .specials {
-    grid-template-columns: minmax(0, 1fr);
+  .cloud {
+    --puff: 46px;
+    --puff-h: 19px;
+    --puff-r: 23px;
+  }
+
+  .cloud__shape > span {
+    border-radius: 25px;
+  }
+
+  .cloud__price {
+    width: 6.2rem;
+    height: 6.2rem;
+    font-size: 1.5rem;
   }
 
   .packs__row {

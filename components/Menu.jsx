@@ -1,4 +1,13 @@
-import { cupcakes, tacos, treats, cakes, indianCakes, dryCakes, rupee } from "../data/menu";
+import {
+  cupcakes,
+  tacos,
+  tiramisu,
+  bento,
+  cakes,
+  indianCakes,
+  dryCakes,
+  rupee,
+} from "../data/menu";
 
 function Drip({ from }) {
   return <div className="drip" style={{ "--from": `var(--${from})` }} aria-hidden="true" />;
@@ -82,7 +91,7 @@ export default function Menu() {
       <section className="layer layer--cream layer--first" aria-labelledby="special">
         <div className="wrap">
           <Head id="special" title="Special elements">
-            Cup cakes, chocolate tacos and little bento cakes.
+            Cup cakes, chocolate tacos and tiramisu.
           </Head>
 
           <div className="specials" data-reveal>
@@ -113,28 +122,41 @@ export default function Menu() {
               </div>
             </article>
 
-            {tacos.map((taco) => (
-              <article className="spec" key={taco.name} data-reveal-item>
-                <div className="spec__head">
-                  <h3>{taco.name}</h3>
+            <article className="spec spec--wide" data-reveal-item>
+              <div className="spec__head">
+                <h3>Tacos</h3>
+                <p>Crisp chocolate shells, in two sizes.</p>
+              </div>
+              <div className="packs">
+                <div className="packs__row packs__row--head" aria-hidden="true">
+                  <span />
+                  <span>Small</span>
+                  <span>Large</span>
                 </div>
-                <PricePair
-                  items={[
-                    { label: "Small", value: taco.small, kind: "light" },
-                    { label: "Large", value: taco.large, kind: "dark" },
-                  ]}
-                />
-              </article>
-            ))}
+                {tacos.map((taco) => (
+                  <div className="packs__row" key={taco.name}>
+                    <span className="packs__name">{taco.name}</span>
+                    <span>
+                      <span className="sr-only">Small </span>
+                      <Price value={taco.small} kind="light" />
+                    </span>
+                    <span>
+                      <span className="sr-only">Large </span>
+                      <Price value={taco.large} kind="dark" />
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </article>
 
-            {treats.map((item) => (
-              <article className="spec" key={item.name} data-reveal-item>
-                <div className="spec__head">
-                  <h3>{item.name}</h3>
-                </div>
-                <PricePair items={[{ label: item.note, value: item.price, kind: "dark" }]} />
-              </article>
-            ))}
+            <article className="spec" data-reveal-item>
+              <div className="spec__head">
+                <h3>{tiramisu.name}</h3>
+              </div>
+              <PricePair
+                items={[{ label: tiramisu.note, value: tiramisu.price, kind: "dark" }]}
+              />
+            </article>
           </div>
         </div>
       </section>
@@ -147,6 +169,22 @@ export default function Menu() {
             Cream cakes, made two ways. Premix based uses a ready cake mix. Scratch
             based means we make the batter from scratch.
           </Head>
+
+          <aside className="cloud" aria-label="Lowest price cake">
+            <span className="cloud__shape" aria-hidden="true">
+              <span />
+            </span>
+            <div>
+              <p className="cloud__eyebrow">{bento.eyebrow}</p>
+              <h3>Try a {bento.name} first</h3>
+              <p className="cloud__line">{bento.line}</p>
+            </div>
+            <span className="cloud__price">
+              <small>from</small>
+              {rupee(bento.from)}
+            </span>
+          </aside>
+
           <ul className="cakelist" data-reveal>
             {cakes.map((cake) => (
               <CakeRow cake={cake} key={cake.name} />
