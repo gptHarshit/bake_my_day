@@ -1,4 +1,14 @@
 import {
+  Rotator,
+  Reel,
+  Cutout,
+  tacoShots,
+  cupShots,
+  cakeCutouts,
+  dryCutouts,
+  bentoShot,
+} from "./Photos";
+import {
   cupcakes,
   tacos,
   tiramisu,
@@ -95,7 +105,9 @@ export default function Menu() {
           </Head>
 
           <div className="specials" data-reveal>
-            <article className="spec spec--wide" data-reveal-item>
+            <article className="spec spec--wide spec--media" data-reveal-item>
+              <Rotator shots={cupShots} />
+              <div>
               <div className="spec__head">
                 <h3>Cup cakes</h3>
                 <p>{cupcakes.note}</p>
@@ -120,9 +132,12 @@ export default function Menu() {
                   </div>
                 ))}
               </div>
+              </div>
             </article>
 
-            <article className="spec spec--wide" data-reveal-item>
+            <article className="spec spec--wide spec--media" data-reveal-item>
+              <Rotator shots={tacoShots} />
+              <div>
               <div className="spec__head">
                 <h3>Tacos</h3>
                 <p>Crisp chocolate shells, in two sizes.</p>
@@ -147,6 +162,7 @@ export default function Menu() {
                   </div>
                 ))}
               </div>
+              </div>
             </article>
 
             <article className="spec" data-reveal-item>
@@ -170,10 +186,13 @@ export default function Menu() {
             based means we make the batter from scratch.
           </Head>
 
+          <Reel shots={cakeCutouts} />
+
           <aside className="cloud" aria-label="Lowest price cake">
             <span className="cloud__shape" aria-hidden="true">
               <span />
             </span>
+            <Cutout {...bentoShot} spin="360" className="cloud__photo" />
             <div>
               <p className="cloud__eyebrow">{bento.eyebrow}</p>
               <h3>Try a {bento.name} first</h3>
@@ -220,9 +239,16 @@ export default function Menu() {
       <section className="layer layer--dark" aria-labelledby="dry-cakes">
         <Drip from="milk" />
         <div className="wrap">
-          <Head id="dry-cakes" title="Dry cakes" sticker="½ kg">
-            Plain, no-cream cakes. The kind that sits next to a cup of chai.
-          </Head>
+          <div className="headshots">
+            <Head id="dry-cakes" title="Dry cakes" sticker="½ kg">
+              Plain, no-cream cakes. The kind that sits next to a cup of chai.
+            </Head>
+            <div className="headshots__pair">
+              {dryCutouts.map((shot) => (
+                <Cutout key={shot.src} {...shot} />
+              ))}
+            </div>
+          </div>
           <ul className="pricelist" data-reveal>
             {dryCakes.map((cake) => (
               <li

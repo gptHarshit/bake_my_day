@@ -213,6 +213,94 @@ export default function Motion({ children }) {
           });
         });
 
+        // ---- Asli photos ----
+
+        // Taco card: photo ek kone se bahar, agli ulte kone se andar
+        gsap.utils.toArray(".rotator").forEach((box) => {
+          const shots = gsap.utils.toArray(".rotator__shot", box);
+          if (shots.length < 2) return;
+          const corners = [
+            [-1, -1],
+            [1, -1],
+            [1, 1],
+            [-1, 1],
+          ];
+          const rest = { xPercent: 0, yPercent: 0, rotation: 0, scale: 1 };
+          gsap.set(shots, { ...rest, autoAlpha: 0 });
+          gsap.set(shots[0], { autoAlpha: 1 });
+
+          const tl = gsap.timeline({
+            repeat: -1,
+            scrollTrigger: {
+              trigger: box,
+              start: "top 95%",
+              end: "bottom 5%",
+              toggleActions: "play pause resume pause",
+            },
+          });
+
+          shots.forEach((shot, i) => {
+            const next = shots[(i + 1) % shots.length];
+            const [cx, cy] = corners[i % corners.length];
+            tl.to(
+              shot,
+              {
+                xPercent: cx * 128,
+                yPercent: cy * 128,
+                rotation: cx * 9,
+                scale: 0.9,
+                duration: 0.95,
+                ease: "power2.in",
+              },
+              "+=2.1"
+            )
+              .fromTo(
+                next,
+                {
+                  xPercent: -cx * 128,
+                  yPercent: -cy * 128,
+                  rotation: -cx * 9,
+                  scale: 0.9,
+                  autoAlpha: 1,
+                },
+                { ...rest, duration: 1, ease: "power3.out" },
+                "<0.12"
+              )
+              .set(shot, { ...rest, autoAlpha: 0 });
+          });
+        });
+
+        // Gol cut-out scroll ke saath ghoomte hain
+        gsap.utils.toArray("[data-spin]").forEach((shot) => {
+          const full = shot.dataset.spin === "360";
+          gsap.fromTo(
+            shot,
+            { rotation: full ? 0 : -11 },
+            {
+              rotation: full ? 360 : 11,
+              ease: "none",
+              scrollTrigger: {
+                trigger: shot,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.8,
+              },
+            }
+          );
+        });
+
+        // Cake reel ek-ek karke pop hoti hai
+        gsap.utils.toArray(".reel").forEach((reel) => {
+          gsap.from(reel.children, {
+            scale: 0,
+            autoAlpha: 0,
+            duration: 0.55,
+            stagger: 0.08,
+            ease: "back.out(1.8)",
+            scrollTrigger: { trigger: reel, start: "top 88%", once: true },
+          });
+        });
+
         return () => {
           el?.removeEventListener("click", skip);
           window.removeEventListener("keydown", onKey);

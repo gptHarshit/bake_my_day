@@ -670,6 +670,103 @@ a {
   font-size: 1.15rem;
 }
 
+/* ---------- Asli photos ---------- */
+/* photo + content wala card */
+.spec--media {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(1.1rem, 2.5vw, 1.9rem);
+  align-items: center;
+}
+
+/* Rotator — photo ek kone se nikalti hai, agli doosre kone se aati hai */
+.rotator {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  background: var(--cream);
+  box-shadow: 0 6px 0 var(--cream-deep), 0 14px 18px rgb(24 12 6 / 0.2);
+}
+
+.rotator__shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform, opacity;
+}
+
+/* JS chalne se pehle sirf pehli photo dikhe */
+.rotator__shot:not(:first-child) {
+  visibility: hidden;
+}
+
+/* Cut-out — gol kata hua cake */
+.cutout {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--ink), 0 10px 16px rgb(24 12 6 / 0.3);
+}
+
+/* Reel — Cakes section ke upar gol cut-out ki ladi */
+.reel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.reel__shot {
+  width: clamp(72px, 15vw, 168px);
+  margin-inline: clamp(-11px, -1vw, -6px);
+}
+
+.reel__shot:nth-child(2n) {
+  margin-top: clamp(16px, 3.5vw, 38px);
+}
+
+.reel__shot:nth-child(3) {
+  margin-top: clamp(-18px, -2vw, -8px);
+}
+
+/* Heading ke bagal me do cut-out (dry cakes) */
+.headshots {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: center;
+  margin-bottom: clamp(2rem, 5vw, 3.25rem);
+}
+
+.headshots .layer__head {
+  margin-bottom: 0;
+}
+
+.headshots__pair {
+  display: flex;
+  align-items: flex-start;
+}
+
+.headshots__pair .cutout {
+  width: clamp(98px, 16vw, 168px);
+}
+
+.headshots__pair .cutout + .cutout {
+  margin-left: -18px;
+  margin-top: 24px;
+}
+
+/* cloud ke andar bento ki photo */
+.cloud__photo {
+  flex: none;
+  width: clamp(92px, 15vw, 148px);
+}
+
 /* ---------- Bento cloud — cakes section ke sabse upar ----------
    Shape do layer se banti hai: neeche ink wali outline, uske upar cream.
    Dono par ek hi mask lagta hai jo upar-neeche gol puffs kaat deta hai. */
@@ -976,6 +1073,16 @@ a {
     --nav-h: 104px;
   }
 
+  /* phone par photo upar, list niche */
+  .spec--media,
+  .headshots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .headshots__pair {
+    justify-content: center;
+  }
+
   .nav__in {
     flex-wrap: wrap;
     justify-content: space-between;
@@ -1011,6 +1118,21 @@ a {
 @media (max-width: 640px) {
   .pricelist {
     columns: 1;
+  }
+
+  /* phone par bento ki photo aur price ek hi line me */
+  .cloud__photo {
+    order: 1;
+    width: 104px;
+  }
+
+  .cloud__price {
+    order: 2;
+  }
+
+  .cloud > div {
+    order: 3;
+    flex-basis: 100%;
   }
 
   .cloud {
