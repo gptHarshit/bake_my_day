@@ -106,7 +106,7 @@ export default function Menu() {
 
           <div className="specials" data-reveal>
             <article className="spec spec--wide spec--media" data-reveal-item>
-              <Rotator shots={cupShots} />
+              <Rotator shots={cupShots} label="Photos of our cup cakes" />
               <div>
               <div className="spec__head">
                 <h3>Cup cakes</h3>
@@ -136,7 +136,7 @@ export default function Menu() {
             </article>
 
             <article className="spec spec--wide spec--media" data-reveal-item>
-              <Rotator shots={tacoShots} />
+              <Rotator shots={tacoShots} label="Photos of our tacos" />
               <div>
               <div className="spec__head">
                 <h3>Tacos</h3>

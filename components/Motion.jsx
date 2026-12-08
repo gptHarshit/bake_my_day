@@ -20,6 +20,35 @@ export default function Motion({ children }) {
       // CSS fallback band karo — ab JS sambhal lega.
       root.current.classList.add("is-ready");
 
+      // ---------- cake reel: cylinder carousel ----------
+      // Har cake cylinder ki surface par baitha hai. t = 0..1 ek poora chakkar.
+      // Saamne wala bada aur saaf, peeche wala chhota aur halka.
+      const carousels = gsap.utils.toArray(".reel").map((reel) => {
+        const shots = gsap.utils.toArray(".reel__shot", reel);
+        if (!shots.length) return null;
+        const state = { t: 0 };
+
+        const place = () => {
+          const size = shots[0].offsetWidth || 1;
+          const radius = Math.max((reel.clientWidth - size) / 2, size * 0.6);
+          shots.forEach((shot, i) => {
+            const angle = (i / shots.length + state.t) * Math.PI * 2;
+            const depth = Math.cos(angle); // 1 = ekdum saamne, -1 = ekdum peeche
+            const near = (depth + 1) / 2; // 0 se 1
+            gsap.set(shot, {
+              x: Math.sin(angle) * radius,
+              y: -depth * size * 0.05,
+              scale: 0.56 + 0.44 * near,
+              autoAlpha: 0.38 + 0.62 * near,
+              zIndex: Math.round(near * 100),
+            });
+          });
+        };
+
+        place();
+        return { reel, state, place };
+      });
+
       const mm = gsap.matchMedia();
 
       // ---------- bina animation wale users ----------
@@ -289,15 +318,20 @@ export default function Motion({ children }) {
           );
         });
 
-        // Cake reel ek-ek karke pop hoti hai
-        gsap.utils.toArray(".reel").forEach((reel) => {
-          gsap.from(reel.children, {
-            scale: 0,
-            autoAlpha: 0,
-            duration: 0.55,
-            stagger: 0.08,
-            ease: "back.out(1.8)",
-            scrollTrigger: { trigger: reel, start: "top 88%", once: true },
+        // Cake reel scroll ke saath poora ek chakkar lagati hai
+        carousels.forEach((c) => {
+          if (!c) return;
+          gsap.to(c.state, {
+            t: 1,
+            ease: "none",
+            onUpdate: c.place,
+            scrollTrigger: {
+              trigger: c.reel,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.9,
+              onRefresh: c.place,
+            },
           });
         });
 

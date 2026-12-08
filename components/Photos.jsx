@@ -17,13 +17,13 @@ export const cupShots = [
   { src: "/photos/cup-b.webp", alt: "A tray of lavender cup cakes" },
 ];
 
-// spin: "360" poora ghoomta hai (upar se khinchi gol cake), "tilt" halka sa jhukta hai
+// Reel ke cake cylinder par baithte hain — scroll par poora cylinder ghoomta hai
 export const cakeCutouts = [
-  { src: "/photos/cake-pink.webp", alt: "Pink cream cake with pearls", spin: "360" },
-  { src: "/photos/cake-teal.webp", alt: "Teal and white birthday cake", spin: "tilt" },
-  { src: "/photos/cake-spider.webp", alt: "Red spider web cake", spin: "360" },
-  { src: "/photos/cake-girl.webp", alt: "Black and white two tier birthday cake", spin: "tilt" },
-  { src: "/photos/cake-princess.webp", alt: "Half princess, half spider web cake", spin: "tilt" },
+  { src: "/photos/cake-pink.webp", alt: "Pink cream cake with pearls" },
+  { src: "/photos/cake-teal.webp", alt: "Teal and white birthday cake" },
+  { src: "/photos/cake-spider.webp", alt: "Red spider web cake" },
+  { src: "/photos/cake-girl.webp", alt: "Black and white two tier birthday cake" },
+  { src: "/photos/cake-princess.webp", alt: "Half princess, half spider web cake" },
 ];
 
 export const dryCutouts = [
@@ -36,9 +36,9 @@ export const bentoShot = {
   alt: "Chocolate bento cake in its box",
 };
 
-export function Rotator({ shots, className = "" }) {
+export function Rotator({ shots, label = "Photos", className = "" }) {
   return (
-    <div className={`rotator ${className}`} aria-label="Photos of our tacos">
+    <div className={`rotator ${className}`} aria-label={label}>
       {shots.map((shot) => (
         <img
           className="rotator__shot"
@@ -72,9 +72,18 @@ export function Cutout({ src, alt, spin = "tilt", className = "" }) {
 
 export function Reel({ shots, className = "" }) {
   return (
-    <div className={`reel ${className}`}>
+    <div className={`reel ${className}`} aria-label="Photos of our cakes">
       {shots.map((shot) => (
-        <Cutout key={shot.src} {...shot} className="reel__shot" />
+        <img
+          className="cutout reel__shot"
+          key={shot.src}
+          src={shot.src}
+          alt={shot.alt}
+          width="560"
+          height="560"
+          loading="lazy"
+          decoding="async"
+        />
       ))}
     </div>
   );

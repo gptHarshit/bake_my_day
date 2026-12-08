@@ -713,25 +713,24 @@ a {
   box-shadow: 0 0 0 3px var(--ink), 0 10px 16px rgb(24 12 6 / 0.3);
 }
 
-/* Reel — Cakes section ke upar gol cut-out ki ladi */
+/* Reel — cake ek cylinder par baithe hain, scroll par poora cylinder ghoomta hai.
+   Jagah JS deta hai (Motion.jsx); yahan sirf stage aur size. */
 .reel {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  --cake: clamp(96px, 15vw, 200px);
+  position: relative;
+  height: calc(var(--cake) * 1.24);
   margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
 }
 
 .reel__shot {
-  width: clamp(72px, 15vw, 168px);
-  margin-inline: clamp(-11px, -1vw, -6px);
-}
-
-.reel__shot:nth-child(2n) {
-  margin-top: clamp(16px, 3.5vw, 38px);
-}
-
-.reel__shot:nth-child(3) {
-  margin-top: clamp(-18px, -2vw, -8px);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--cake);
+  margin-left: calc(var(--cake) / -2);
+  margin-top: calc(var(--cake) / -2);
+  /* JS jab tak jagah na de de, dikhe nahi — warna sab beech me dher ho jate hain */
+  visibility: hidden;
 }
 
 /* Heading ke bagal me do cut-out (dry cakes) */
