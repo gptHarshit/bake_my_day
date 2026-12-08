@@ -178,16 +178,14 @@ export default function Menu() {
       </section>
 
       {/* 2. Cakes — copy page 2, 3 aur 4 ka upar ka hissa */}
-      <section className="layer layer--white" aria-labelledby="cakes">
+      <section className="layer layer--white layer--reeled" aria-labelledby="cakes">
         <Drip from="cream" />
+        <Reel shots={cakeCutouts} />
         <div className="wrap">
           <Head id="cakes" title="Cakes" sticker="½ kg">
             Cream cakes, made two ways. Premix based uses a ready cake mix. Scratch
             based means we make the batter from scratch.
           </Head>
-
-          <Reel shots={cakeCutouts} />
-
           <aside className="cloud" aria-label="Lowest price cake">
             <span className="cloud__shape" aria-hidden="true">
               <span />

@@ -713,13 +713,29 @@ a {
   box-shadow: 0 0 0 3px var(--ink), 0 10px 16px rgb(24 12 6 / 0.3);
 }
 
-/* Reel — cake ek cylinder par baithe hain, scroll par poora cylinder ghoomta hai.
+/* Reel — cake poore cakes-card par cylinder ki tarah ghoomte hain, list ke peeche.
    Jagah JS deta hai (Motion.jsx); yahan sirf stage aur size. */
-.reel {
-  --cake: clamp(96px, 15vw, 200px);
+.layer--reeled > .wrap {
   position: relative;
-  height: calc(var(--cake) * 1.24);
-  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+  z-index: 1;
+}
+
+.reel {
+  --cake: clamp(118px, 20vw, 290px);
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  /* clip-path, overflow nahi — overflow sticky ko tod deta hai */
+  clip-path: inset(0);
+  pointer-events: none;
+}
+
+/* sticky — jab tak poori cake list scroll hoti hai, cakes screen par ghoomte rehte hain */
+.reel__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
 }
 
 .reel__shot {
@@ -729,6 +745,7 @@ a {
   width: var(--cake);
   margin-left: calc(var(--cake) / -2);
   margin-top: calc(var(--cake) / -2);
+  box-shadow: none;
   /* JS jab tak jagah na de de, dikhe nahi — warna sab beech me dher ho jate hain */
   visibility: hidden;
 }

@@ -28,6 +28,9 @@ export default function Motion({ children }) {
         if (!shots.length) return null;
         const state = { t: 0 };
 
+        // har cake apni alag unchai par, taaki ek line na bane
+        const lift = [-0.86, 0.52, -0.2, 0.78, -0.55];
+
         const place = () => {
           const size = shots[0].offsetWidth || 1;
           const radius = Math.max((reel.clientWidth - size) / 2, size * 0.6);
@@ -37,10 +40,11 @@ export default function Motion({ children }) {
             const near = (depth + 1) / 2; // 0 se 1
             gsap.set(shot, {
               x: Math.sin(angle) * radius,
-              y: -depth * size * 0.05,
-              scale: 0.56 + 0.44 * near,
-              autoAlpha: 0.38 + 0.62 * near,
-              zIndex: Math.round(near * 100),
+              y: (lift[i % lift.length] - depth * 0.07) * size,
+              rotation: Math.sin(angle) * 14,
+              scale: 0.5 + 0.5 * near,
+              autoAlpha: 0.11 + 0.26 * near,
+              zIndex: Math.round(near * 10),
             });
           });
         };
@@ -322,7 +326,7 @@ export default function Motion({ children }) {
         carousels.forEach((c) => {
           if (!c) return;
           gsap.to(c.state, {
-            t: 1,
+            t: 1.75,
             ease: "none",
             onUpdate: c.place,
             scrollTrigger: {

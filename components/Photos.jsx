@@ -70,21 +70,25 @@ export function Cutout({ src, alt, spin = "tilt", className = "" }) {
   );
 }
 
+// Poore cakes section par chhaya rehta hai. Stage sticky hai, isliye jab tak
+// user cake list scroll karta hai, cakes list ke peeche ghoomte rehte hain.
 export function Reel({ shots, className = "" }) {
   return (
-    <div className={`reel ${className}`} aria-label="Photos of our cakes">
-      {shots.map((shot) => (
-        <img
-          className="cutout reel__shot"
-          key={shot.src}
-          src={shot.src}
-          alt={shot.alt}
-          width="560"
-          height="560"
-          loading="lazy"
-          decoding="async"
-        />
-      ))}
+    <div className={`reel ${className}`} aria-hidden="true">
+      <div className="reel__stage">
+        {shots.map((shot) => (
+          <img
+            className="cutout reel__shot"
+            key={shot.src}
+            src={shot.src}
+            alt=""
+            width="560"
+            height="560"
+            loading="lazy"
+            decoding="async"
+          />
+        ))}
+      </div>
     </div>
   );
 }
