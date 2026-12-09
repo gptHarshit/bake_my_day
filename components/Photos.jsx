@@ -14,7 +14,9 @@ export const tacoShots = [
 
 export const cupShots = [
   { src: "/photos/cup-a.webp", alt: "Lavender cup cakes with meringue and pearls" },
+  { src: "/photos/cup-c.webp", alt: "Pink and blue rosette cup cakes on a tray" },
   { src: "/photos/cup-b.webp", alt: "A tray of lavender cup cakes" },
+  { src: "/photos/cup-d.webp", alt: "Rosette cup cakes in blue cases" },
 ];
 
 // Reel ke cake cylinder par baithte hain — scroll par poora cylinder ghoomta hai
@@ -24,6 +26,8 @@ export const cakeCutouts = [
   { src: "/photos/cake-spider.webp", alt: "Red spider web cake" },
   { src: "/photos/cake-girl.webp", alt: "Black and white two tier birthday cake" },
   { src: "/photos/cake-princess.webp", alt: "Half princess, half spider web cake" },
+  { src: "/photos/cake-heart.webp", alt: "White cake with a red rosette heart" },
+  { src: "/photos/cake-heart2.webp", alt: "Anniversary cake with a red rosette heart" },
 ];
 
 export const dryCutouts = [

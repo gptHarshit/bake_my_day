@@ -30,25 +30,27 @@ export default function Motion({ children }) {
 
         const stage = reel.querySelector(".reel__stage");
 
-        // Sooraj ke around planets jaise: card beech me, cakes uske chaaron taraf
-        // ek chaude ellipse par chakkar lagate hain. Niche aate waqt saamne (bade),
-        // upar jaate waqt peeche (chhote).
+        // Har cake card ke saamne se baayein se daayein ek arc me guzarta hai:
+        // kinare se aata hai, beech me uthta hai, doosre kinare par nikal jata hai.
+        // Wapsi peeche se hoti hai, isliye us aadhe chakkar me dikhta hi nahi.
+        const lanes = [-0.62, 0.14, 0.6, -0.24, 0.4, -0.46, 0.28];
+
         const place = () => {
           const size = shots[0].offsetWidth || 1;
           const rx = Math.max((reel.clientWidth - size) / 2, size * 0.75);
-          const ry = Math.max((stage.clientHeight - size) / 2, size * 0.9);
+          const band = Math.max((stage.clientHeight - size) / 2, size) * 0.78;
           shots.forEach((shot, i) => {
             const angle = (i / shots.length + state.t) * Math.PI * 2;
-            const front = Math.sin(angle); // 1 = sabse aage (niche), -1 = sabse peeche (upar)
-            const near = (front + 1) / 2; // 0 se 1
+            const rise = Math.sin(angle); // + = saamne wala arc, - = chhupi hui wapsi
+            const up = Math.max(rise, 0);
             gsap.set(shot, {
-              x: Math.cos(angle) * rx,
-              y: front * ry,
-              rotation: Math.cos(angle) * 12,
-              scale: 0.42 + 0.58 * near,
-              autoAlpha: 0.1 + 0.85 * near,
-              // saamne wala cake card ke upar se, peeche wala card ke neeche se
-              zIndex: front > 0 ? 3 : 0,
+              x: -Math.cos(angle) * rx, // baayein se daayein
+              y: lanes[i % lanes.length] * band - up * size * 0.42,
+              rotation: -Math.cos(angle) * 10,
+              scale: 0.78 + 0.27 * up,
+              // kinaron par halka sa ghul kar aata aur jata hai
+              autoAlpha: Math.min(1, up * 2.4),
+              zIndex: 3, // hamesha card ke upar
             });
           });
         };
@@ -286,10 +288,10 @@ export default function Motion({ children }) {
                 yPercent: cy * 128,
                 rotation: cx * 9,
                 scale: 0.9,
-                duration: 0.95,
+                duration: 0.72,
                 ease: "power2.in",
               },
-              "+=2.1"
+              "+=1.15"
             )
               .fromTo(
                 next,
@@ -300,7 +302,7 @@ export default function Motion({ children }) {
                   scale: 0.9,
                   autoAlpha: 1,
                 },
-                { ...rest, duration: 1, ease: "power3.out" },
+                { ...rest, duration: 0.8, ease: "power3.out" },
                 "<0.12"
               )
               .set(shot, { ...rest, autoAlpha: 0 });
@@ -330,7 +332,7 @@ export default function Motion({ children }) {
         carousels.forEach((c) => {
           if (!c) return;
           gsap.to(c.state, {
-            t: 1.75,
+            t: 2.6,
             ease: "none",
             onUpdate: c.place,
             scrollTrigger: {

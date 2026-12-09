@@ -15,12 +15,16 @@ export const site = {
   // Bharte hi "Order on WhatsApp" button apne aap aa jayega.
   whatsapp: "",
   // Example: "bakemyday.in"  (sirf handle, bina @)
-  instagram: "",
+  instagram: "bake_my_day_kiran",
   // Example: "Shop 4, Main Road, Anuppur"
   address: "",
 };
 
 // tel: link ke liye — spaces aur dashes hata deta hai
+export const instaHref = site.instagram
+  ? `https://www.instagram.com/${site.instagram}`
+  : null;
+
 export const telHref = site.phone ? `tel:${site.phone.replace(/[^\d+]/g, "")}` : null;
 
 // chhoti jagah ke liye number, bina country code ke

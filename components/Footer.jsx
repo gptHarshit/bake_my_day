@@ -1,4 +1,4 @@
-import { site, telHref, phoneShort, whatsappLink } from "../data/site";
+import { site, telHref, phoneShort, whatsappLink, instaHref } from "../data/site";
 import { Drip } from "./Menu";
 import Sunny from "./Sunny";
 
@@ -29,6 +29,11 @@ export default function Footer() {
                 Call {phoneShort}
               </a>
             )}
+            {instaHref && (
+              <a className="btn btn--light" href={instaHref} target="_blank" rel="noopener noreferrer">
+                Instagram
+              </a>
+            )}
             <a className="btn btn--light" href={site.pdf} download>
               Download menu PDF
             </a>
@@ -44,7 +49,7 @@ export default function Footer() {
               {site.instagram && (
                 <li>
                   Instagram{" "}
-                  <a href={`https://instagram.com/${site.instagram}`} target="_blank" rel="noopener noreferrer">
+                  <a href={instaHref} target="_blank" rel="noopener noreferrer">
                     @{site.instagram}
                   </a>
                 </li>
