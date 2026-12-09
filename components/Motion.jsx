@@ -28,23 +28,27 @@ export default function Motion({ children }) {
         if (!shots.length) return null;
         const state = { t: 0 };
 
-        // har cake apni alag unchai par, taaki ek line na bane
-        const lift = [-0.86, 0.52, -0.2, 0.78, -0.55];
+        const stage = reel.querySelector(".reel__stage");
 
+        // Sooraj ke around planets jaise: card beech me, cakes uske chaaron taraf
+        // ek chaude ellipse par chakkar lagate hain. Niche aate waqt saamne (bade),
+        // upar jaate waqt peeche (chhote).
         const place = () => {
           const size = shots[0].offsetWidth || 1;
-          const radius = Math.max((reel.clientWidth - size) / 2, size * 0.6);
+          const rx = Math.max((reel.clientWidth - size) / 2, size * 0.75);
+          const ry = Math.max((stage.clientHeight - size) / 2, size * 0.9);
           shots.forEach((shot, i) => {
             const angle = (i / shots.length + state.t) * Math.PI * 2;
-            const depth = Math.cos(angle); // 1 = ekdum saamne, -1 = ekdum peeche
-            const near = (depth + 1) / 2; // 0 se 1
+            const front = Math.sin(angle); // 1 = sabse aage (niche), -1 = sabse peeche (upar)
+            const near = (front + 1) / 2; // 0 se 1
             gsap.set(shot, {
-              x: Math.sin(angle) * radius,
-              y: (lift[i % lift.length] - depth * 0.07) * size,
-              rotation: Math.sin(angle) * 14,
-              scale: 0.5 + 0.5 * near,
-              autoAlpha: 0.11 + 0.26 * near,
-              zIndex: Math.round(near * 10),
+              x: Math.cos(angle) * rx,
+              y: front * ry,
+              rotation: Math.cos(angle) * 12,
+              scale: 0.42 + 0.58 * near,
+              autoAlpha: 0.1 + 0.85 * near,
+              // saamne wala cake card ke upar se, peeche wala card ke neeche se
+              zIndex: front > 0 ? 3 : 0,
             });
           });
         };

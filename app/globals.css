@@ -720,13 +720,13 @@ a {
   z-index: 1;
 }
 
+/* Koi z-index ya clip-path nahi: dono apna stacking context bana dete hain,
+   aur phir saamne wala cake card ke upar nahi aa pata. Cakes stage ke andar hi
+   rehte hain aur stage section ke andar, isliye clip ki zaroorat bhi nahi. */
 .reel {
   --cake: clamp(118px, 20vw, 290px);
   position: absolute;
   inset: 0;
-  z-index: 0;
-  /* clip-path, overflow nahi — overflow sticky ko tod deta hai */
-  clip-path: inset(0);
   pointer-events: none;
 }
 
